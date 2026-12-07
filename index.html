@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JJ Audio — Digital Mixer Portabel untuk Windows</title>
+  <meta name="description" content="Download JJ Audio, digital mixer portabel untuk Windows dengan WASAPI/ASIO, efek studio, VST3 64-bit, dan rekam WAV. Lengkap dengan cara pakai dan donasi dana.">
+  <meta name="theme-color" content="#080a0d">
+  <link rel="icon" href="assets/jjaudio-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="JJ Audio, kembali ke beranda">
+        <img src="assets/jjaudio-logo.png" alt="Logo JJ Audio" width="40" height="40">
+        <span class="brand-text"><span class="brand-jj">JJ</span><span class="brand-audio">AUDIO</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#fitur">Fitur</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="#cara-pakai">Cara Pakai</a></li>
+        <li><a href="#donasi">Donasi</a></li>
+      </ul>
+
+      <a class="btn btn-small btn-primary nav-download" href="#download">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Download
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill"><span class="pulse"></span> Rilis terbaru · v1.3.7</div>
+          <h1>Mixer digital<br><span class="accent">portabel</span> untuk Windows.</h1>
+          <p class="lead">
+            JJ Audio mengubah laptop atau PC Anda menjadi console mixer bergaya DAW.
+            Channel strip, insert, send, bus, efek studio, dan pilot audio — semuanya
+            dalam <strong>satu file .exe</strong>. Tanpa installer, tanpa registry.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#download">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Download gratis
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#cara-pakai">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Lihat cara pakai
+            </a>
+          </div>
+          <ul class="hero-facts" aria-label="Fakta singkat aplikasi">
+            <li><span>~3,8 MB</span> ukuran file</li>
+            <li><span>Win 10/11</span> 64-bit</li>
+            <li><span>WASAPI + ASIO</span> backend audio</li>
+            <li title="Total unduhan dari semua pengunjung"><span id="downloadCount" aria-live="polite">0</span> downloader</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="window-frame">
+            <div class="window-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="window-title">JJ Audio — Digital Mixer</span>
+              <span class="window-status">AUDIO ON <i></i></span>
+            </div>
+            <img src="assets/jjaudio-preview.png" alt="Tampilan antarmuka JJ Audio dengan channel strip, rack insert, send, dan transport bar" width="1916" height="1014">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FITUR ===== -->
+    <section class="section" id="fitur">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Kenapa JJ Audio</span>
+          <h2>Semua yang dibutuhkan, tanpa yang ribet.</h2>
+          <p>Dirancang untuk latihan, streaming, podcast, sampai eksperimen audio langsung — tetap ringan dan bisa dibawa ke mana saja.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">⇄</div>
+            <h3>Dua backend audio</h3>
+            <p>WASAPI shared mode untuk system audio/YouTube, atau ASIO langsung ke driver interface dengan latensi lebih rendah. Fallback otomatis bila driver gagal.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>14 efek studio</h3>
+            <p>Reverb, delay, harmonizer, compressor, de-noise, limiter, 3-band EQ, EQ 32, saturator, de-esser, ducker, spectrum, meter, dan VU meter.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">⌁</div>
+            <h3>VST3 64-bit</h3>
+            <p>Scan plugin otomatis, editor terpisah, dan proteksi crash: plugin yang error otomatis di-bypass agar audio utama tetap berbunyi.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">◉</div>
+            <h3>Routing fleksibel</h3>
+            <p>Input per track, insert, send ke bus maupun track lain, group bus, proteksi feedback loop, dan maksimal 96 track + 24 bus.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">⏺</div>
+            <h3>Rekam langsung</h3>
+            <p>Tombol REC menulis WAV 32-bit float stereo ke folder <code>recordings</code> di samping executable — tanpa disk berat mengganggu audio.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">▤</div>
+            <h3>Project .pmx</h3>
+            <p>Simpan fader, pan, routing, bypass, dan state plugin. Project terakhir dimuat otomatis saat aplikasi dibuka kembali.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">◐</div>
+            <h3>6 tema + Web Remote</h3>
+            <p>Default JJ Audio, Dark, Light, Midnight Blue, Rainbow, dan Background. Kontrol mixer lewat browser LAN di port 8790 (bisa dimatikan).</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">↯</div>
+            <h3>Ramah PC lawas</h3>
+            <p>Mode hemat daya 30 fps, atlas font lebih kecil, dan fallback renderer D3D 10.x/WARP. Cocok untuk RAM 2–4 GB dan GPU integrated lama.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DOWNLOAD ===== -->
+    <section class="section section-download" id="download">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Unduhan</span>
+          <h2>Ambil JJ Audio v1.3.7</h2>
+          <p>Ekstrak zip ke folder mana pun — termasuk flash disk — lalu jalankan <code>JJAudio.exe</code>. Tidak perlu instalasi, tidak perlu hak admin.</p>
+        </div>
+
+        <div class="download-panel">
+          <div class="download-info">
+            <span class="release-badge">Rilis terbaru · 6 Desember 2026, 18.18 WIB</span>
+            <h3>JJ Audio v1.3.7</h3>
+            <p class="release-note">Catatan rilis: <em>paket portable terbaru (1.3.7).</em></p>
+            <ul class="spec-list">
+              <li><span>Ukuran executable</span><b>3.999.744 byte (~3,8 MB)</b></li>
+              <li><span>Sistem</span><b>Windows 10/11, 64-bit</b></li>
+              <li><span>Kebutuhan</span><b>Tanpa installer · tanpa registry</b></li>
+              <li><span>SHA-256 (JJAudio.exe)</span><code class="hash" id="shaValue">5659F3385FD7F78C7E91BCD38242EDFE176934DDF21446F05B29B99A68B2F0B0</code></li>
+            </ul>
+          </div>
+          <div class="download-side">
+            <a class="btn btn-primary btn-block" id="downloadZip" href="downloads/JJAudio-1.3.7-portable.zip" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Download ZIP lengkap
+            </a>
+            <a class="btn btn-ghost btn-block" id="downloadExe" href="downloads/JJAudio.exe" download>File .exe saja</a>
+            <button class="btn btn-quiet btn-block" type="button" id="copyHash">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              Salin SHA-256
+            </button>
+            <p class="side-note">ZIP berisi <code>JJAudio.exe</code> dan <code>README.md</code>.</p>
+          </div>
+        </div>
+
+        <div class="notice">
+          <span class="notice-icon">!</span>
+          <div>
+            <strong>Tentang SmartScreen / antivirus</strong>
+            <p>Build belum ditandatangani secara digital, jadi Windows atau beberapa scanner bisa menampilkan peringatan generik. Aplikasi tidak memasang driver, tidak menulis registry, dan Web Remote bisa dimatikan lewat <code>Setup → Web Remote</code>. Verifikasi file dengan SHA-256 di atas bila ragu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CARA PAKAI ===== -->
+    <section class="section" id="cara-pakai">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Panduan</span>
+          <h2>Cara pakai JJ Audio</h2>
+          <p>Lima menit pertama sampai suara keluar. Panduan Quick Start juga muncul otomatis saat aplikasi pertama dibuka.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <h3>Unduh dan ekstrak</h3>
+              <p>Download ZIP lalu ekstrak ke folder baru. Anda juga boleh menyalin folder itu ke flash disk — aplikasi sepenuhnya portable dan tidak menulis ke registry Windows.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <h3>Jalankan JJAudio.exe</h3>
+              <p>Klik dua kali <code>JJAudio.exe</code>. Audio otomatis menyala saat aplikasi dibuka. Tutup panduan <em>Quick Start</em> dengan <b>Close</b>; buka lagi kapan saja lewat <code>View → Quick Start Guide</code>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <h3>Atur input/output di tab I/O</h3>
+              <p>Pilih <b>DRIVER</b> (WASAPI shared atau ASIO), perangkat <b>OUTPUT</b>/<b>INPUT</b>, dan <b>BUFFER</b>. Tekan <b>TEST TONE</b> untuk memastikan speaker berbunyi, lalu <b>APPLY</b>. Bila yang dipilih perangkat virtual/VB-Cable, ganti ke output fisik seperti <em>Analog Out 1/2</em>.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <h3>Routing track, insert, dan send</h3>
+              <p>Pada tab <b>MIXER</b>, pilih input track dari combo <b>IN</b> (mis. <code>IN 1</code>) — memilih input langsung terdengar, jadi pakai headphone saat memonitor mic. Tambah efek lewat tombol <b>+</b> di rack <b>INSERTS</b>, kirim ke bus lewat <b>SENDS</b>, lalu arahkan <b>OUT</b> ke MASTER atau bus.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">05</div>
+            <div class="step-body">
+              <h3>Tangkap suara browser / YouTube</h3>
+              <p>Tekan <b>SYSTEM AUDIO</b> di toolbar MIXER atau <b>ENABLE</b> di tab I/O. JJ Audio membuat track <em>SYSTEM AUDIO</em> otomatis lewat WASAPI loopback. Pastikan sumber loopback berbeda dari output mixer agar tidak feedback.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-num">06</div>
+            <div class="step-body">
+              <h3>Rekam dan simpan project</h3>
+              <p>Tekan <b>REC</b> untuk mulai merekam semua bunyi mixer ke <code>recordings\*.wav</code> (32-bit float stereo); tekan lagi untuk selesai. Simpan pengaturan dengan <code>Ctrl+S</code> sebagai file <code>.pmx</code>.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="guide-extras">
+          <div class="signal-card">
+            <h3>Alur sinyal singkat</h3>
+            <pre><code>Input / test tone
+  → GAIN (trim −24…+24 dB)
+  → incoming send
+  → INSERT (efek / VST3)
+  → SEND ke bus atau track
+  → PAN + FADER
+  → BUS → MASTER → output device</code></pre>
+            <p>Track baru mulai dengan input <code>OFF</code> untuk mencegah feedback tak sengaja. Solo pada track membisukan track lain; bus bisa dirantai ke bus lain.</p>
+          </div>
+
+          <div class="shortcut-card">
+            <h3>Shortcut keyboard</h3>
+            <div class="shortcut-grid">
+              <div><kbd>Ctrl</kbd> + <kbd>N</kbd><span>Project baru</span></div>
+              <div><kbd>Ctrl</kbd> + <kbd>O</kbd><span>Buka project</span></div>
+              <div><kbd>Ctrl</kbd> + <kbd>S</kbd><span>Simpan project</span></div>
+              <div><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd><span>Simpan sebagai</span></div>
+              <div><kbd>Ctrl</kbd> + <kbd>I</kbd><span>Buka I/O Setup</span></div>
+              <div><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd><span>Start/stop audio</span></div>
+              <div><kbd>Ctrl</kbd> + <kbd>Z</kbd><span>Undo</span></div>
+              <div><kbd>Ctrl</kbd> + <kbd>Y</kbd><span>Redo</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-wrap">
+          <h3>Masalah umum</h3>
+          <div class="faq">
+            <details>
+              <summary>Meter bergerak tapi speaker terdengar diam?</summary>
+              <p>Kemungkinan output masih perangkat virtual (VB-Cable, Voicemeeter, Virtual Out). Kartu <b>I/O</b> akan menampilkan banner peringatan. Pilih output fisik seperti <b>Analog Out 1/2</b>, lalu tekan <b>APPLY</b>.</p>
+            </details>
+            <details>
+              <summary>Suara putus-putus atau xrun?</summary>
+              <p>Naikkan <b>BUFFER</b> di tab I/O — WASAPI coba 20–40 ms (rentang 2–200 ms), ASIO coba 512/1024/2048 frame. Tutup aplikasi berat lain dan coba sample rate default Windows.</p>
+            </details>
+            <details>
+              <summary>Mic tidak terdengar?</summary>
+              <p>Pastikan input track tidak <code>OFF</code>, fader dan master tidak di-mute, serta izin mikrofon untuk aplikasi desktop aktif di <code>Settings → Privacy → Microphone</code>. Tidak ada tombol MON lagi; memilih input sudah cukup.</p>
+            </details>
+            <details>
+              <summary>Plugin tidak muncul atau editor kosong?</summary>
+              <p>Gunakan VST3 <b>64-bit</b>, tambahkan folder plugin di tab <b>PLUGINS</b>, lalu jalankan <b>SCAN VST3 PLUGINS</b>. Bila plugin error, insert otomatis di-bypass dan audio tetap jalan; lihat <code>JJAudio.log</code> untuk detailnya.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DONASI ===== -->
+    <section class="section section-donasi" id="donasi">
+      <div class="container">
+        <div class="donasi-card">
+          <div class="qr-wrap">
+            <img src="assets/dana-qr.jpg" alt="Kode QR profil DANA untuk donasi pengembangan JJ Audio" width="520" height="520" loading="lazy">
+            <p><span class="qr-dot"></span> Pindai dengan aplikasi <b>DANA</b></p>
+          </div>
+          <div class="donasi-copy">
+            <span class="eyebrow">Dukung pengembangan</span>
+            <h2>Bantu JJ Audio tetap gratis dan terus berkembang.</h2>
+            <p>
+              JJ Audio dikembangkan dengan waktu dan biaya sendiri. Donasi dana Anda membantu
+              perawatan hosting, pengujian berbagai audio interface, serta menambah fitur baru
+              seperti routing MIDI dan latency compensation.
+            </p>
+            <ul class="donasi-list">
+              <li><span>✓</span> Sukarela — tidak ada fitur yang terkunci</li>
+              <li><span>✓</span> Digunakan untuk pengembangan dan infrastruktur</li>
+              <li><span>✓</span> Bisa dikirim berapa pun, kapan pun</li>
+            </ul>
+            <div class="donasi-cta">
+              <a class="btn btn-primary" href="https://www.dana.id/" target="_blank" rel="noopener noreferrer">Tentang DANA <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-ghost" href="#cara-pakai">Kembali ke panduan</a>
+            </div>
+            <p class="thanks">Terima kasih untuk setiap dukungan. 🧡</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/jjaudio-logo.png" alt="" width="34" height="34">
+        <div><strong>JJ AUDIO</strong><p>Digital mixer portabel untuk Windows.</p></div>
+      </div>
+      <div>
+        <h4>Kontributor</h4>
+        <p class="credits">JongJava · Mas Khairil · xdjgassanov · DAYAT · Bastiyan D Fals · ~KING~</p>
+      </div>
+      <div>
+        <h4>Kredit</h4>
+        <p class="credits">Dear ImGui (UI) · Steinberg VST3 pluginterfaces. Komponen lain ditulis khusus untuk proyek ini.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 JJ Audio. Halaman dokumentasi & unduhan.</span><span>v1.3.7 · portable build</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/script.js"></script>
+</body>
+</html>
+
