@@ -243,15 +243,21 @@ Elemen di setiap strip:
   Insert Racks** / **Collapse All Insert Racks**. Tahan chip insert lalu geser
   ke baris lain untuk memindahkannya; plugin tidak dimuat ulang, jadi semua
   setting tetap utuh. Klik chip untuk membuka editor. Klik kanan untuk
-  **Open editor**, **Enable/Bypass**, **Replace...**, **Move insert up/down**,
-  atau **Remove insert**. Tidak ada tombol `B` atau `x` di baris insert. Tinggi
+  **Open editor**, **Enable/Bypass**, **A/B compare**, **Replace...**,
+  **Move insert up/down**, atau **Remove insert**. **A/B compare** menyimpan
+  setting plugin saat ini ke slot **A** atau **B** lalu memanggilnya kembali
+  untuk membandingkan dua versi tanpa kehilangan edit; pilihan aktif ditandai
+  centang dan status A/B bersifat per sesi (tidak ikut tersimpan di `.pmx`).
+  Tidak ada tombol `B` atau `x` di baris insert. Tinggi
   rack menyesuaikan jumlah insert yang terpakai agar semuanya tetap terlihat,
   dan slot sisanya bisa di-scroll.
 - **SENDS** – header SENDS memakai tombol `+` kecil untuk memilih tujuan:
   **BUSES** atau **TRACKS**. Jadi satu track bisa mengirim ke beberapa bus dan ke
-  track lain sekaligus. Baris send saat ini adalah label tujuan read-only; hapus
-  send lewat klik kanan **Remove send**. Tidak ada tombol `x`, `P`, atau slider
-  level dB di baris send pada versi ini. Satu channel punya **6 slot send**.
+  track lain sekaligus. Tiap baris send menampilkan label tujuan dan sebuah
+  **knob level** kecil (0-100%, 100% = unity/0 dB; drag vertikal, scroll, atau
+  klik dua kali untuk unity). Hapus send lewat klik kanan **Remove send**.
+  Tidak ada tombol `x` atau `P` di baris send. Satu channel punya
+  **6 slot send**.
   **Bus juga punya rack send yang sama**, jadi FX 1 bisa mengirim ke FX 2 (bus
   berantai). Menu tujuan otomatis menyembunyikan target yang akan membuat loop
   feedback. Send ke track masuk ke **input track tujuan, sebelum insert-nya**,
@@ -292,13 +298,13 @@ Elemen di setiap strip:
   tidak menghasilkan klik/kretek; rantai insert, routing, dan efek tidak
   berubah.
 - **Meter** – stereo, dengan peak hold dan decay.
-- **+ ADD TRACK / + ADD BUS / + ADD FX** – menambah channel (maks. **32 track**
-  dan **24 bus**). **+ ADD FX** membuat channel FX return bernama `FX n` dengan
+- **+ ADD TRACK / + ADD BUS / + ADD FX** - menambah channel (maks. **64 track**
+  dan **48 bus**, termasuk channel FX). **+ ADD FX** membuat channel FX return bernama `FX n` dengan
   rack insert, send, fader, pan, dan warna sendiri; isi sumbernya lewat **+ SEND**
   dari track mana pun. Menu **Track > Add FX Channel** melakukan hal yang sama.
 - **Tambah bus/FX banyak sekaligus** – menu **Track** dan menu klik kanan channel
   punya **Add 4 Buses** dan **Add 4 FX Channels**. Batch berhenti otomatis di
-  batas 24 bus.
+  batas 48 bus (termasuk FX).
 - **Klik kanan channel** – menu yang sama tersedia di seluruh strip (name plate,
   body, fader) dan di chip overview: **Rename channel**, **Channel color**,
   **Hide track/bus**, **Add bus**, **Add FX channel**, dan **Remove channel**.
@@ -796,8 +802,10 @@ host sudah mengirim note dengan benar.
 - Belum ada export audio, automation, input MIDI hardware/eksternal, sidechain,
   dan PDC. Rekam WAV 32-bit float sudah tersedia lewat tombol **REC**.
 - **Undo/redo** mencakup perubahan struktur project (tambah/hapus/pindah track,
-  bus, FX, insert, rename, reset fader, dan sebagainya), maksimal 32 langkah.
-  Perubahan fader/knob saat drag tidak dibuatkan snapshot per frame. Urutan
+  bus, FX, insert, rename, reset fader, dan sebagainya) dan perubahan
+  fader/GAIN/PAN/send, maksimal **128 langkah**. Satu kali drag fader/knob
+  dihitung sebagai **satu langkah undo** (diambil saat drag mulai dan disimpan
+  saat tombol dilepas), bukan per frame. Urutan
   visual track dan bus bisa diubah dengan drag strip ke posisi mana pun; ID
   routing dan index bus tidak ikut berubah.
 - Belum ada arrangement/timeline: transport strip adalah jam sesi dan referensi

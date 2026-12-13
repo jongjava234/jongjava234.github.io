@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
@@ -94,7 +94,7 @@
           <article class="feature-card">
             <div class="feature-icon">⇄</div>
             <h3>Dua backend audio</h3>
-            <p>WASAPI shared mode untuk system audio/YouTube, atau ASIO langsung ke driver interface dengan latensi lebih rendah. Fallback otomatis bila driver gagal.</p>
+            <p>WASAPI shared mode untuk output dan input sekaligus (duplex), atau ASIO langsung ke driver interface dengan latensi lebih rendah. Fallback otomatis bila driver gagal.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon">✦</div>
@@ -222,8 +222,8 @@
           <li class="step">
             <div class="step-num">05</div>
             <div class="step-body">
-              <h3>Tangkap suara browser / YouTube</h3>
-              <p>Tekan <b>SYSTEM AUDIO</b> di toolbar MIXER atau <b>ENABLE</b> di tab I/O. JJ Audio membuat track <em>SYSTEM AUDIO</em> otomatis lewat WASAPI loopback. Pastikan sumber loopback berbeda dari output mixer agar tidak feedback.</p>
+              <h3>Masukkan suara browser / YouTube</h3>
+              <p>JJ Audio tidak menangkap system audio (loopback). Pasang <b>VB-Cable</b> atau pakai line-in interface, arahkan output player ke <b>CABLE Input</b>, lalu pilih pasangan input itu di combo <b>IN</b> pada track. Output mixer tetap ke speaker fisik agar tidak feedback.</p>
             </div>
           </li>
           <li class="step">
