@@ -10,12 +10,28 @@ mana pun (termasuk flash disk).
 - **Efek bawaan:** reverb, delay, harmony, compressor, de-noise, limiter,
   3-band EQ, EQ 32, EQ, saturator, de-esser, ducker, spectrum, VU meter
 - **Plugin pihak ketiga:** VST3 **64-bit** saja
+- **Scene memory:** 16 slot snapshot mixer (fader, pan, mute/solo, routing, send, bypass insert) yang tersimpan di project dan bisa dipanggil dari UI maupun Web Remote
 - **Format project:** `.pmx` (JSON)
 - **UI:** Dear ImGui + Direct3D 11, tema Default JJ Audio / Dark / Light / Blue / Rainbow / Background, mode hemat daya untuk PC lawas
 - **Tanpa installer / tanpa registry:** semua setelan disimpan di samping `.exe`
 - **Contributor:** 🟠 <span style="color:#E67E22">**JongJava**</span>, 🟠 <span style="color:#E67E22">**Mas Khairil**</span>, 🟠 <span style="color:#E67E22">**xdjgassanov**</span>, 🟠 <span style="color:#E67E22">**DAYAT**</span>, 🟠 <span style="color:#E67E22">**Bastiyan D Fals**</span>, 🟠 <span style="color:#E67E22">**~KING~**</span>
 
 ---
+
+## Pembaruan v1.3.8
+
+- **Web Remote diperbarui:** fader vertikal dan layout swipe kiri/kanan (lebih enak di HP/tablet), tampilan lebih rapi.
+- **Add Track dialog:** tambah track lewat dialog mengambang (nama, Mono/Stereo, input, output) dengan nama input dari interface/driver yang aktif.
+- **HPF per channel:** tombol **HPF** (ON/OFF default 80 Hz) + klik kanan untuk pilih/ketik frekuensi (0-400 Hz). Diproses sebelum insert.
+- **Phase / Polarity (Ø) per channel:** tombol **Ø** untuk balik fase (sebelum insert, setelah HPF).
+- **Compressor lebih visual:** knob gaya analog, meter GR, kurva transfer; nilai di bawah knob bisa diklik untuk input angka manual. Label insert menampilkan **GR** saat kompresi aktif.
+- **Export Mixdown / Stem:** menu **File > Export Mixdown...** (real-time) bisa render **MASTER** atau **BUS** tertentu (stem) ke WAV/MP3.
+- **Solo Pre-Fader (PFL) global:** opsi **View > Solo Pre-Fader (PFL)** agar channel solo tetap terdengar pre-fader (berguna untuk monitoring live).
+- **Fader Group / Link:** klik kanan strip > **Fader Group** (Off / Group 1-4) untuk menggerakkan fader channel satu grup bersama-sama.
+- **Auto-save & Recovery:** autosave berkala saat project berubah (dan dilewati saat recording/export). Jika aplikasi crash/tertutup sebelum save, autosave dipulihkan saat startup.
+- **MIDI Learn:** klik kanan strip > **MIDI Learn** untuk memetakan fader/mute/solo ke controller MIDI (WinMM). Binding disimpan di project.
+- **Browser melayang (JJ Audio Browser):** menu **View > Browser** membuka browser embedded (WebView2) langsung ke halaman Home JJ Audio; ada tombol **Back/Home**. Dilengkapi blok iklan YouTube best-effort (tidak 100%).
+- **Polish UI:** tombol **M/S/T/R/Ø** lebih tebal dan rata tengah.
 
 ## 1. Menjalankan
 
@@ -74,7 +90,8 @@ penulis terpisah, jadi menulis ke disk tidak mengganggu audio.
 
 Shortcut: `Ctrl+N` project baru, `Ctrl+O` buka, `Ctrl+S` simpan,
 `Ctrl+Shift+S` simpan sebagai, `Ctrl+I` buka I/O Setup, `Ctrl+Shift+A`
-start/stop audio, `Ctrl+Z` undo, `Ctrl+Y` atau `Ctrl+Shift+Z` redo.
+start/stop audio, `Ctrl+Z` undo, `Ctrl+Y` atau `Ctrl+Shift+Z` redo,
+`Alt+1`..`Alt+8` memanggil scene 1-8.
 Menu **Edit** menampilkan **Undo** lalu **Redo** (`Ctrl+Shift+Z`; `Ctrl+Y`
 tetap diterima sebagai shortcut lama).
 
@@ -204,8 +221,8 @@ tersebut. Chip overview yang dipilih dan tombol toolbar yang aktif ditandai
 **garis biru muda solid di pinggir kotak**; chip/tombol lain tetap berlatar gelap
 tanpa garis biru. Toolbar di bawahnya memakai nama lengkap dengan font tebal
 **INSERTS**, **SENDS**, **TEST OUTPUT / DEVICE TONE ON**,
-**I/O SETUP**, **+ ADD TRACK**, **+ ADD BUS**, **+ ADD FX**, **HIDDEN (n)**,
-dan **RESET PEAKS**; hover untuk tooltip penjelasnya.
+**I/O SETUP**, **+ ADD TRACK**, **+ ADD BUS**, **+ ADD FX**, **SCENES**,
+**HIDDEN (n)**, dan **RESET PEAKS**; hover untuk tooltip penjelasnya.
 
 Setiap track, bus, dan master adalah satu channel strip ringkas (104 px, master
 114 px). Channel yang sedang dipilih ditandai **garis biru muda solid di pinggir
@@ -332,6 +349,33 @@ Project default berisi **2 track + 1 bus (FX 1)**: TRACK 1 memakai IN 1 dan
 TRACK 2 memakai IN 2. Karena MON sudah dihapus, input yang dipilih langsung
 terdengar setelah audio hidup. Gunakan **headphone** saat memonitor mikrofon
 untuk menghindari feedback.
+
+### Scene memory
+
+Tombol **SCENES** di toolbar (atau menu **Event > Scenes Window**) membuka jendela
+**SCENES** berisi **16 slot** untuk menyimpan dan memanggil kembali potret mixer.
+Satu scene menyimpan keputusan mixing tiap track dan bus: **fader**, **pan**,
+**GAIN/trim**, **mute**, **solo**, **pilihan input**, **output bus**, **direct
+out**, keenam **send** (tujuan, level, pre/post), dan **status bypass insert**.
+
+- **STORE** menimpa slot dengan setelan mixer saat ini; nama slot lama
+  dipertahankan. **RECALL** menerapkan scene. **RENAME** mengubah nama (klik dua
+  kali nama, atau menu klik kanan). **CLR** mengosongkan slot.
+- **Alt+1**..**Alt+8** langsung memanggil scene 1-8; scene 9-16 lewat jendela
+  atau **Event > Recall Scene**. Klik dua kali nama scene juga me-recall.
+- Nama, warna, status hidden, record arm, dan parameter plugin **tidak**
+  disimpan, jadi scene hanya memanggil keputusan mixing dan tidak mengubah
+  susunan sesi atau isi plugin.
+- **Master dan output device tidak pernah ikut di-recall**, sehingga memanggil
+  scene tidak bisa melompatkan volume utama atau mengganti perangkat output.
+- Routing yang sudah basi (bus yang dihapus, send ke track yang hilang) otomatis
+  dibuang saat recall agar audio tidak nyasar ke channel lain.
+- Bypass insert dicocokkan lewat **ID plugin**, bukan nomor slot, jadi
+  memindahkan urutan insert setelah scene disimpan tetap memanggil efek yang
+  benar.
+- Setiap **STORE**, **RECALL**, **RENAME**, dan **CLR** tercatat sebagai satu
+  langkah **undo** (`Ctrl+Z`).
+- Scene disimpan di dalam file `.pmx`, jadi ikut berpindah bersama project.
 
 ### Alur sinyal
 
@@ -533,8 +577,14 @@ Player/browser -> VB-Cable / line-in interface
 Menu **Setup > Web Remote (LAN browser)** mengaktifkan server HTTP pada port
 8790 (aktif secara default). Buka `http://<alamat-IP-PC>:8790` dari browser di
 jaringan yang sama untuk mengontrol PLAY/PAUSE, STOP, REC, fader master, serta
-fader/mute/solo tiap track dan bus. Matikan lewat menu yang sama bila tidak
-dipakai.
+fader/mute/solo tiap track dan bus. Panel **Scenes** menampilkan 16 tombol scene
+(slot kosong dinonaktifkan); menekan tombol memanggil scene itu di aplikasi
+desktop. Matikan lewat menu yang sama bila tidak dipakai.
+
+API ringkasnya: `GET /api/state` mengembalikan daftar track, bus, dan
+`scenes` (`slot`, `used`, `name`); `POST /api/scene/N` (N = 1-16) meminta recall
+scene tersebut. Recall dari browser tetap dijalankan di UI thread aplikasi,
+jadi aman terhadap undo dan engine audio.
 
 ---
 
@@ -657,7 +707,9 @@ dijalankan saat build untuk menjaga jalur lama tersebut.
 - **File > Open Project** (`Ctrl+O`) membuka `.pmx`.
 - **File > Save / Save As** (`Ctrl+S` / `Ctrl+Shift+S`) menyimpan project,
   termasuk fader, pan, mute/solo, GAIN (trim), routing input/output, send,
-  bypass, dan state semua insert (efek bawaan maupun VST, base64).
+  bypass, state semua insert (efek bawaan maupun VST, base64), dan **16 scene
+  memory**. Format `.pmx` naik ke versi **3**; file lama (versi 2 dan sebelumnya)
+  tetap bisa dibuka dan scene-nya otomatis kosong.
 - Project terakhir yang benar-benar disimpan dimuat otomatis saat aplikasi
   dibuka. File yang hilang atau rusak diabaikan tanpa mengganggu startup.
 - Saat keluar dengan perubahan yang belum disimpan, aplikasi menampilkan prompt
@@ -712,7 +764,9 @@ bus kembali ke master, **send antar-bus (FX 1 → FX 2) + proteksi loop feedback
 dihapus)**, **output bus ke bus lain + fallback saat loop**, **GAIN/trim sebelum
 insert pada bus dan master**, round-trip bus send
 dan **warna channel** di project, routing track→bus, isolasi solo, **master test
-tone pasca-graph**, dan **input stereo/mono physical L/R**.
+tone pasca-graph**, dan **input stereo/mono physical L/R**. Tes juga mencakup
+**scene memory**: jumlah slot, round-trip nama/channel/fader/route/send/bypass
+insert di `.pmx`, pemulihan mix, dan pembuangan routing basi saat recall.
 
 Untuk ikut menguji instantiate/process plugin VST3 dan round-trip insert
 pihak ketiga di project:
@@ -802,12 +856,16 @@ host sudah mengirim note dengan benar.
 - Belum ada export audio, automation, input MIDI hardware/eksternal, sidechain,
   dan PDC. Rekam WAV 32-bit float sudah tersedia lewat tombol **REC**.
 - **Undo/redo** mencakup perubahan struktur project (tambah/hapus/pindah track,
-  bus, FX, insert, rename, reset fader, dan sebagainya) dan perubahan
-  fader/GAIN/PAN/send, maksimal **128 langkah**. Satu kali drag fader/knob
+  bus, FX, insert, rename, reset fader, dan sebagainya), perubahan
+  fader/GAIN/PAN/send, serta **STORE/RECALL/RENAME/CLR scene**, maksimal **128
+  langkah**. Satu kali drag fader/knob
   dihitung sebagai **satu langkah undo** (diambil saat drag mulai dan disimpan
   saat tombol dilepas), bukan per frame. Urutan
   visual track dan bus bisa diubah dengan drag strip ke posisi mana pun; ID
   routing dan index bus tidak ikut berubah.
+- **Scene memory** hanya memanggil keputusan mixing track dan bus. Master,
+  output device, nama/warna channel, status hidden, record arm, dan parameter
+  plugin tidak ikut di-recall.
 - Belum ada arrangement/timeline: transport strip adalah jam sesi dan referensi
   tempo, bukan playhead lagu.
 - Plugin 32-bit tidak didukung.
