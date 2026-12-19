@@ -18,6 +18,12 @@ mana pun (termasuk flash disk).
 
 ---
 
+## Pembaruan v1.3.9
+
+- **ASIO stop/restart lebih aman:** perbaikan urutan shutdown ASIO (guard callback/in-flight + cleanup lebih rapi) untuk mencegah crash/access violation setelah audio di-stop/restart.
+- **Auto-recover ASIO:** jika callback ASIO terhenti (driver glitch), JJ Audio mencoba restart audio otomatis dengan cooldown (disertai toast/log).
+- **Indikator status recovery:** status singkat di kanan atas menu bar (`ASIO RECOVERING...` / `ASIO RECONNECTED` / `ASIO RECOVERY FAILED`) saat recovery terjadi.
+
 ## Pembaruan v1.3.8
 
 - **Web Remote diperbarui:** fader vertikal dan layout swipe kiri/kanan (lebih enak di HP/tablet), tampilan lebih rapi.
