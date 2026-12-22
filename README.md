@@ -18,6 +18,14 @@ mana pun (termasuk flash disk).
 
 ---
 
+## Pembaruan v1.3.9-f
+
+- **Undo/redo lebih ringan:** snapshot undo/redo memakai ulang instance plugin yang masih sama (tidak reload DLL / restore state semua plugin), sehingga jeda saat undo/redo berkurang pada project besar.
+- **Playlist lebih responsif saat dibuka:** pembacaan durasi file playlist (MP3/WAV) dipindah ke background + cache, sehingga UI tidak freeze saat window playlist dibuka (terutama jika file ada di drive lambat/network).
+- **Stabilitas audio saat edit/project:** capture state plugin untuk snapshot/autosave/copy kini memakai cache dan hanya mengambil state plugin yang benar-benar berubah (di luar audio graph lock), mengurangi stall yang bisa terasa sebagai crackle pada buffer kecil.
+- **PDC lebih halus saat latency berubah:** perubahan delay compensation di-crossfade (bukan reset ring buffer mendadak), sehingga bypass/tambah plugin ber-latency tidak memicu klik.
+- **Hardening audio thread:** cleanup voice SoundPad / release buffer playback dipindah keluar lock audio; antrian parameter/MIDI VST3 memakai `try_lock` di sisi audio agar callback tidak menunggu UI.
+
 ## Pembaruan v1.3.9
 
 - **ASIO stop/restart lebih aman:** perbaikan urutan shutdown ASIO (guard callback/in-flight + cleanup lebih rapi) untuk mencegah crash/access violation setelah audio di-stop/restart.
