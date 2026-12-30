@@ -174,7 +174,7 @@
 
     const assets = Array.isArray(rilis.assets) ? rilis.assets : [];
     const zip = cariAset(assets, /\.zip$/i);
-    const exe = cariAset(assets, /\.exe$/i);
+    const exe = cariAset(assets, /^JJAudio\.exe$/i) || cariAset(assets, /\.exe$/i);
     const setup = cariAset(assets, /setup.*\.exe$/i) || cariAset(assets, /install.*\.exe$/i);
 
     if (zip) pasangLink(zipEl, zip.browser_download_url);
