@@ -7,6 +7,9 @@ mana pun (termasuk flash disk).
 
 - **Audio:** WASAPI shared mode (duplex render + capture, event-driven) atau
   **ASIO** langsung ke driver interface (64-bit)
+- **Input aplikasi:** rekam audio per-aplikasi (process loopback) langsung ke
+  track lewat menu **IN** &rarr; **APLIKASI** (maks. 8 aplikasi berbeda;
+  butuh Windows 10 build 20348+ / Windows 11)
 - **Efek bawaan:** reverb, delay, harmony, compressor, de-noise, limiter,
   3-band EQ, EQ 32, EQ, saturator, de-esser, ducker, spectrum, VU meter
 - **Plugin pihak ketiga:** VST3 **64-bit** saja
@@ -17,6 +20,16 @@ mana pun (termasuk flash disk).
 - **Contributor:** 🟠 <span style="color:#E67E22">**JongJava**</span>, 🟠 <span style="color:#E67E22">**Mas Khairil**</span>, 🟠 <span style="color:#E67E22">**xdjgassanov**</span>, 🟠 <span style="color:#E67E22">**DAYAT**</span>, 🟠 <span style="color:#E67E22">**Bastiyan D Fals**</span>, 🟠 <span style="color:#E67E22">**~KING~**</span>
 
 ---
+
+## Pembaruan v1.4.0
+
+- **Input per aplikasi (Audio Aplikasi):** setiap track kini bisa mengambil audio dari **satu aplikasi saja** (Chrome, Discord, Spotify, game, dsb.) lewat Windows process loopback (WASAPI). Klik tombol **IN** di channel strip, lalu pilih bagian **APLIKASI / APPLICATIONS**; daftar aplikasi yang sedang berjalan/berbunyi tampil dengan nama aplikasi dan status aktif. Dialog **Add Track** juga punya pilihan aplikasi yang sama.
+- **Batas & berbagi slot:** maksimal 8 aplikasi berbeda per project; beberapa track yang memilih aplikasi sama otomatis berbagi satu slot capture. Status aplikasi tampil di tooltip tombol IN (mencari, menangkap, menunggu audio, atau berhenti).
+- **Tersimpan di project:** pilihan `inputApp` disimpan di file `.pmx` (track dan scene), ikut undo/redo dan recall scene. Project lama tanpa `inputApp` tetap terbuka normal, dan data aplikasi yang tidak valid dibersihkan saat load.
+- **Kompatibel WASAPI & ASIO:** input aplikasi masuk ke engine WASAPI shared mode maupun ASIO. Fitur ini membutuhkan Windows 10 build 20348 / Windows 11 atau lebih baru; di Windows lama track tetap berjalan tanpa input aplikasi (tanpa crash).
+- **Tahan saat aplikasi keluar-masuk:** capture mengikuti proses aplikasi (termasuk child process dengan exe yang sama), otomatis menyambung lagi saat aplikasi dibuka ulang, dan audio di-resample ke sample rate engine.
+- **Bug fix & optimasi:** perbaikan lifetime handler aktivasi async (mencegah use-after-free/timeout), keseimbangan Media Foundation, pembersihan handler yang timeout, cache scan sesi audio bersama (mengurangi beban CPU), upgrade nama tampilan aplikasi saat aplikasi mulai berjalan, dan worker capture dibuat lazy hanya untuk aplikasi yang terpasang (tanpa thread tambahan saat fitur tidak dipakai). Ring buffer audio memakai indeks berputar tanpa modulo per-frame.
+- **UX batas aplikasi:** track yang melebihi batas 8 aplikasi menampilkan `IN  APP MAX 8` beserta tooltip penjelas, tidak lagi tampak KOSONG.
 
 ## Pembaruan v1.3.9-f
 
@@ -438,10 +451,19 @@ track, FX, bus, atau master (maksimal **10 insert** per channel):
 | **Ducker** | Rate, Depth, Shape, Mix |
 | **Spectrum** | Smooth, Floor (analisa FFT) |
 | **VU Meter** | RMS dengan skala −60…+6 dBFS dan ballistics 40/200 ms; merah mulai sekitar +3 dBFS (analisa) |
+| **Loudness Meter** | Target (-30..0 LUFS, default -14); konsol BS.1770-4 / EBU R128: integrated gated, momentary, short-term, max M/S, LRA, true peak 4x, level L/R, correlation, phase scope, history 60 s |
 
 Klik insert bawaan untuk membuka editor parameter di dalam aplikasi. Editor juga
 menampilkan visual spectrum atau VU secara langsung. Semua nilai
 parameter disimpan di project `.pmx`.
+
+**Loudness Meter** membuka konsol instrumen tunggal: integrated loudness (LUFS)
+dengan gating absolut -70 LUFS dan relatif -10 LU, enam sel statistik
+(momentary, short-term, max M/S, LRA Tech 3342, true peak oversampling 4x),
+tangga LED stereo L/R dengan hold, phase scope lingkaran auto-gain dengan bar
+korelasi dan sumbu L/M/R/S, grafik riwayat short-term 60 detik dengan garis
+target amber dan indikator pengisian, serta knop Target dan Zoom riwayat.
+Tombol Reset membersihkan integrated, nilai maksimum, riwayat, dan jejak fasa.
 
 **EQ 32** menampilkan 32 fader grafis dengan label frekuensi ringkas dan skala
 gain ±18 dB. Meter **L/R** berada di sisi kanan deretan fader. Panel ini sengaja
@@ -611,6 +633,12 @@ jadi aman terhadap undo dan engine audio.
   berurutan dan target yang membentuk loop tidak ditampilkan.
 - Pasangan stereo memakai kode input `-2 - pair`; channel mono memakai nomor
   channel. Baris SYSTEM L/R memakai kode khusus `SYSTEM`.
+- Sejak v1.4.0 combo **IN** juga punya bagian **APLIKASI / APPLICATIONS**
+  berisi aplikasi yang sedang memutar audio (maks. 8 aplikasi berbeda per
+  project; aplikasi yang sama dipakai bersama oleh beberapa track). Pilihan
+  tersimpan di `.pmx` sebagai `inputApp`, ikut undo/redo dan scene.
+  Membutuhkan Windows 10 build 20348+ / Windows 11; di Windows lebih lama
+  bagian ini tidak menangkap audio.
 - Perubahan device, buffer, atau pasangan master langsung disimpan ke
   `settings.json`; engine di-restart otomatis bila sedang berjalan.
 
